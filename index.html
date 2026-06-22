@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog do Corinthians</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: black;
+      border-bottom: 2px solid white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: #bbb;
+      margin: 5px 0 0;
+    }
+
+    .banner {
+      background: url('imagens/arena.jpg') center/cover;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #1a1a1a;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    main {
+      flex: 2;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .post {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .post:hover {
+      transform: scale(1.01);
+    }
+
+    .post img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .reacoes {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      background: #333;
+      color: white;
+      font-weight: bold;
+    }
+
+    .like.ativo {
+      background: green;
+    }
+
+    .dislike.ativo {
+      background: red;
+    }
+
+    .contador {
+      font-size: 14px;
+      color: #ccc;
+      margin-right: 10px;
+    }
+
+    aside {
+      flex: 1;
+      min-width: 250px;
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 10px;
+      height: fit-content;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: black;
+      margin-top: 20px;
+    }
+
+    .autor {
+      margin-top: 15px;
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog do Corinthians</h1>
+  <p>Notícias, história e paixão pelo Timão</p>
+</header>
+
+<div class="banner">
+  O MAIOR DE SÃO PAULO 🏟️
+</div>
+
+<nav>
+  <a href="#">Início</a>
+  <a href="#">História</a>
+  <a href="#">Títulos</a>
+  <a href="#">Elenco</a>
+</nav>
+
+<div class="container">
+
+<main>
+
+  <h2>📰 Posts do Blog</h2>
+
+  <!-- POST 1 -->
+  <section class="post">
+    <img src="imagens/historia.jpg">
+    <h3>História do Corinthians</h3>
+    <p>Fundado em 1910, o Corinthians nasceu do povo e virou gigante do futebol brasileiro.</p>
+
+    <div class="reacoes">
+      <button class="like">👍 Like</button>
+      <span class="contador likeCount">0</span>
+
+      <button class="dislike">👎 Dislike</button>
+      <span class="contador dislikeCount">0</span>
+    </div>
+  </section>
+
+  <!-- POST 2 -->
+  <section class="post">
+    <img src="imagens/titulos.jpg">
+    <h3>Títulos Históricos</h3>
+    <p>Libertadores, Mundial de Clubes e vários campeonatos brasileiros.</p>
+
+    <div class="reacoes">
+      <button class="like">👍 Like</button>
+      <span class="contador likeCount">0</span>
+
+      <button class="dislike">👎 Dislike</button>
+      <span class="contador dislikeCount">0</span>
+    </div>
+  </section>
+
+  <!-- POST 3 -->
+  <section class="post">
+    <img src="imagens/arena.jpg">
+    <h3>Arena Corinthians</h3>
+    <p>A casa da Fiel torcida, palco de jogos históricos e emoções fortes.</p>
+
+    <div class="reacoes">
+      <button class="like">👍 Like</button>
+      <span class="contador likeCount">0</span>
+
+      <button class="dislike">👎 Dislike</button>
+      <span class="contador dislikeCount">0</span>
+    </div>
+  </section>
+
+</main>
+
+<aside>
+  <h3>📌 Sobre o Blog</h3>
+  <p>Blog feito para mostrar a história e a paixão pelo Corinthians.</p>
+
+  <p class="autor">
+    Feito por <strong>Lívia Moraes Lopes</strong> 🖤🤍
+  </p>
+</aside>
+
+</div>
+
+<footer>
+  <p>Feito por Lívia Moraes Lopes 🖤🤍</p>
+</footer>
+
+<script>
+document.querySelectorAll(".post").forEach(post => {
+
+  const likeBtn = post.querySelector(".like");
+  const dislikeBtn = post.querySelector(".dislike");
+
+  const likeCount = post.querySelector(".likeCount");
+  const dislikeCount = post.querySelector(".dislikeCount");
+
+  let state = "none";
+
+  likeBtn.addEventListener("click", () => {
+
+    if (state === "like") {
+      state = "none";
+      likeBtn.classList.remove("ativo");
+      likeCount.textContent = Number(likeCount.textContent) - 1;
+    } else {
+      if (state === "dislike") {
+        dislikeBtn.classList.remove("ativo");
+        dislikeCount.textContent = Number(dislikeCount.textContent) - 1;
+      }
+
+      state = "like";
+      likeBtn.classList.add("ativo");
+      likeCount.textContent = Number(likeCount.textContent) + 1;
+    }
+
+  });
+
+  dislikeBtn.addEventListener("click", () => {
+
+    if (state === "dislike") {
+      state = "none";
+      dislikeBtn.classList.remove("ativo");
+      dislikeCount.textContent = Number(dislikeCount.textContent) - 1;
+    } else {
+      if (state === "like") {
+        likeBtn.classList.remove("ativo");
+        likeCount.textContent = Number(likeCount.textContent) - 1;
+      }
+
+      state = "dislike";
+      dislikeBtn.classList.add("ativo");
+      dislikeCount.textContent = Number(dislikeCount.textContent) + 1;
+    }
+
+  });
+
+});
+</script>
+
+</body>
+</html>
